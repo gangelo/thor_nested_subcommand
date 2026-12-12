@@ -1,4 +1,10 @@
 module ThorNestedSubcommand
   VERSION: String
-  # See the writing guide of rbs: https://github.com/ruby/rbs#guides
+
+  def self.included: (Module base) -> void
+
+  module ClassMethods
+    def base_usage: () -> String
+    def banner: (untyped command, ?untyped namespace, ?bool subcommand) -> String
+  end
 end

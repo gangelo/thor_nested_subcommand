@@ -27,3 +27,13 @@ todo.txt
 /spec/.tmp
 
 migration_version.yml
+
+# Local development instructions and editor settings
+/.idea/
+/.agents/
+/.codex/
+/.claude/
+AGENTS.md
+CLAUDE.md
+/docs/ai/
+.env

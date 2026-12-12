@@ -1,87 +1,25 @@
 # frozen_string_literal: true
 
-RSpec.describe ThorNestedSubcommand do
-  before do
-    ARGV.clear
-  end
+require_relative 'support/cli_helpers'
 
-  let(:sub_command) do
-    klass = Class.new(Thor) do
-      desc 'sub_sub_command SUBCOMMAND', 'sub sub command'
-      subcommand :sub_sub_command, SubSubCommand
-    end
-    stub_const('SubCommand', klass)
-  end
+RSpec.describe ThorNestedSubcommand do
+  include CLIHelpers
 
   it 'has a version number' do
-    expect(ThorNestedSubcommand::VERSION).not_to be_nil
+    expect(described_class::VERSION).not_to be_nil
   end
 
-  context 'when ThorNestedSubcommand is not used' do
-    before do
-      sub_sub_command
-      sub_command
-    end
+  it 'demonstrates the incomplete parent path in unmodified Thor' do
+    leaf = build_leaf(workaround: false)
+    cli = build_cli(leaf)
 
-    let!(:sub_sub_command) do
-      klass = Class.new(Thor) do
-        class << self
-          def base_usage
-            'sub_command sub_sub_command'
-          end
-        end
-
-        desc 'test', 'test sub sub command'
-        def test
-          puts 'test'
-        end
-      end
-      stub_const('SubSubCommand', klass)
-    end
-
-    it 'displays the incorrect correct Thor help for nested subcommands' do
-      command_help = with_captured_stdout { sub_sub_command.start }
-      expect(command_help).not_to include('sub_command sub_sub_command')
-    end
+    expect { cli.start(%w[admin help leaf]) }.not_to output(/admin leaf deploy/).to_stdout
   end
 
-  context 'when ThorNestedSubcommand is used' do
-    before do
-      sub_sub_command
-      sub_command
-    end
+  it 'shows the complete parent path for nested help and commands' do
+    cli = build_cli(build_leaf)
 
-    let(:sub_sub_command) do
-      klass = Class.new(Thor) do
-        include ThorNestedSubcommand
-
-        class << self
-          def base_usage
-            'sub_command sub_sub_command'
-          end
-        end
-
-        desc 'test', 'test sub sub command'
-        def test
-          puts 'test'
-        end
-      end
-      stub_const('SubSubCommand', klass)
-    end
-
-    it 'displays the correct Thor help for nested subcommands' do
-      command_help = with_captured_stdout { sub_sub_command.start }
-      expect(command_help).to include('rspec sub_command sub_sub_command help [COMMAND]')
-        .and include('rspec sub_command sub_sub_command test')
-    end
-  end
-
-  def with_captured_stdout
-    original_stdout = $stdout  # capture previous value of $stdout
-    $stdout = StringIO.new     # assign a string buffer to $stdout
-    yield                      # perform the body of the user code
-    $stdout.string             # return the contents of the string buffer
-  ensure
-    $stdout = original_stdout  # restore $stdout to its previous value
+    expect { cli.start(%w[admin help leaf]) }
+      .to output(include('nested-cli admin leaf help [COMMAND]', 'nested-cli admin leaf deploy')).to_stdout
   end
 end

@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
 module ThorNestedSubcommand
-  VERSION = '1.0.9'
+  # Current gem release version.
+  VERSION = '2.0.0'
 end
