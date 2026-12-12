@@ -1,42 +1,36 @@
 # frozen_string_literal: true
 
+require 'thor'
 require_relative 'thor_nested_subcommand/version'
 
-# The main namespace for the thor_nested_subcommand gem.
+# Corrects nested Thor help paths while preserving Thor's command formatting.
 module ThorNestedSubcommand
-  # This module fixes a bug in Thor that prohibits help for nested
-  # subcommands from displaying help properly. Nested subcommands fail
-  # to display their subcommand ancestor command name. This fixes that
-  # bug.
   class << self
+    # Adds the path configuration and banner override to a Thor subclass.
+    # @param base [Class<Thor>] the nested command class
+    # @return [Class<Thor>] the extended class
     def included(base)
       base.extend ClassMethods
     end
   end
 
+  # Class methods installed on the nested Thor subclass.
   module ClassMethods
+    # Override this with the full parent command path, excluding the executable.
+    # @return [String] the path, for example 'admin projects'
+    # @raise [NotImplementedError] when the including class has not provided a path
     def base_usage
-      raise NotImplementedError
+      raise NotImplementedError, 'Define .base_usage with the full parent command path'
     end
 
-    # Thor override
-    # rubocop:disable Style/OptionHash
-    def desc(usage, description, options = {})
-      super("#{base_usage} #{usage} ", description, options)
+    # Supplies the complete path without mutating shared command metadata.
+    # Other banner arguments are forwarded to Thor unchanged.
+    # @param command [Thor::Command] the command to format
+    # @return [String] Thor's fully formatted usage banner
+    def banner(command, ...)
+      nested_command = command.dup
+      nested_command.ancestor_name = base_usage
+      super(nested_command, ...)
     end
-    # rubocop:enable Style/OptionHash
-
-    # Thor override
-    # rubocop:disable Style/GlobalVars
-    # rubocop:disable Lint/UnusedMethodArgument
-    # rubocop:disable Style/OptionalBooleanParameter
-    def banner(command, namespace = nil, subcommand = false)
-      command.formatted_usage(self, $thor_runner, subcommand).split("\n").map do |_formatted_usage|
-        "#{basename} #{command.usage}"
-      end.join("\n")
-    end
-    # rubocop:enable Style/GlobalVars
-    # rubocop:enable Lint/UnusedMethodArgument
-    # rubocop:enable Style/OptionalBooleanParameter
   end
 end
