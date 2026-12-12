@@ -1,5 +1,12 @@
 ## [2.0.0] - 2026-12-12
 
+Release
+
+- Published [thor_nested_subcommand 2.0.0](https://rubygems.org/gems/thor_nested_subcommand/versions/2.0.0).
+- Tagged [v2.0.0](https://github.com/gangelo/thor_nested_subcommand/tree/v2.0.0) at commit
+  [e43d5ea60b508604f73f09c7e6b5f2abe1febcc4](https://github.com/gangelo/thor_nested_subcommand/commit/e43d5ea60b508604f73f09c7e6b5f2abe1febcc4).
+- Verified package SHA-256: `5a032e8e972f3e3dea308028e224684364052e5a351ff1916ece09fc3b3c6525`.
+
 Breaking changes
 
 - Require Ruby >= 3.3 and < 4.1 and Thor >= 1.5 and < 2.0.
