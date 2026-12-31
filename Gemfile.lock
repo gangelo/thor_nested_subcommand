@@ -72,7 +72,7 @@ GEM
     racc (1.8.1)
     rainbow (3.1.1)
     rake (13.4.2)
-    rbs (4.3.0)
+    rbs (4.4.0)
       logger
       prism (>= 1.6.0)
       tsort
@@ -128,7 +128,7 @@ GEM
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
-    yard (0.9.47)
+    yard (0.9.49)
     zeitwerk (2.8.3)
 
 PLATFORMS
@@ -144,7 +144,7 @@ DEPENDENCIES
   bundler-audit (~> 0.9)
   pry-byebug (>= 3.12, < 4.0)
   rake (>= 13.0, < 14.0)
-  rbs (~> 4.2)
+  rbs (~> 4.4)
   reek (>= 6.1, < 7.0)
   rspec (>= 3.12, < 4.0)
   rubocop (>= 1.56, < 2.0)

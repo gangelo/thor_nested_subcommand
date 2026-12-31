@@ -10,7 +10,7 @@ gem 'rake', '>= 13.0', '< 14.0'
 group :development, :test do
   gem 'bundler-audit', '~> 0.9'
   gem 'pry-byebug', '>= 3.12', '< 4.0'
-  gem 'rbs', '~> 4.2'
+  gem 'rbs', '~> 4.4'
   gem 'reek', '>= 6.1', '< 7.0'
   gem 'rspec', '>= 3.12', '< 4.0'
   gem 'rubocop', '>= 1.56', '< 2.0'
